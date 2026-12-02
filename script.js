@@ -46,8 +46,7 @@ const SCHOOL_EVENTS = [
     
     { id: 'school-17', title: '📝 学力テスト', start: '2027-01-07', end:'2027-01-09', color: '#c0392b', allDay: true, isFixed: true },
     { id: 'school-18', title: '📝 進研模試', start: '2027-01-15', end:'2027-01-17', color: '#c0392b', allDay: true, isFixed: true },
-    { id: 'school-19', title: '💡 探究発表会', start: '2027-01-22', color: '#e67e22', allDay: true, isFixed: true },
-    { id: 'school-18', title: '📝 駿台模試', start: '2027-02-06', color: '#c0392b', allDay: true, isFixed: true }
+    { id: 'school-19', title: '📝 駿台模試', start: '2027-02-06', color: '#c0392b', allDay: true, isFixed: true }
 ]; 
 
 // 日付フォーマット関数 (YYYY-MM-DD)
