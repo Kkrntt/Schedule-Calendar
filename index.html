@@ -4,12 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskLog</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="style.css?v=3">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
 </head>
 <body>
     <div class="container">
-        <h1>TaskLog</h1>
+        <!-- ヘッダー（タイトル＋ヘルプボタン） -->
+        <div class="app-header">
+            <h1>TaskLog</h1>
+            <button id="help-btn" class="help-btn" title="使い方を見る">？ 使い方</button>
+        </div>
         
         <div class="form-section">
             <div class="form-row">
@@ -30,16 +34,15 @@
                 </label>
                 <button id="add-btn">予定を追加</button>
                 <button id="export-btn" style="background-color: #27ae60; margin-left: 10px;">📱 共有用QRコードを作成</button>
-<a href="https://forms.gle/c9YHy8eHg8y4m4TE9" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
-    <button type="button" style="background-color: #8e44ad; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; margin-left: 10px;;">
-        💬 ご意見・ご要望
-    </button>
-</a>
+                <a href="https://forms.gle/c9YHy8eHg8y4m4TE9" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                    <button type="button" class="feedback-btn" style="background-color: #8e44ad; color: white; border: none; padding: 10px 15px; border-radius: 4px; cursor: pointer; margin-left: 10px;">
+                        💬 ご意見・ご要望
+                    </button>
+                </a>
             </div>
         </div>
 
         <div class="main-layout">
-            
             <!-- カレンダー（左側） -->
             <div id="calendar-container">
                 <div id="calendar"></div>
@@ -47,8 +50,7 @@
             
             <!-- サイドコラム（右側） -->
             <div class="side-column">
-                
-                <!-- 1. クラス時間割（上に配置） -->
+                <!-- 1. クラス時間割 -->
                 <div id="timetable-section" class="timetable-container">
                     <div class="timetable-header">
                         <h2>📅 クラス時間割</h2>
@@ -79,9 +81,7 @@
                                     <th>金</th>
                                 </tr>
                             </thead>
-                            <tbody id="timetable-body">
-                                <!-- JavaScriptで描画されます -->
-                            </tbody>
+                            <tbody id="timetable-body"></tbody>
                         </table>
                     </div>
                 </div>
@@ -105,10 +105,9 @@
                     </div>
                     <ul id="memo-list"></ul>
                 </div>
-
-            </div> <!-- /side-column -->
-        </div> <!-- /main-layout -->
-    </div> <!-- /container -->
+            </div>
+        </div>
+    </div>
 
     <!-- QRコードモーダル -->
     <div id="qr-modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:9999; justify-content:center; align-items:center;">
@@ -118,6 +117,73 @@
             <div id="qrcode" style="display:inline-block; margin:20px 0;"></div>
             <div>
                 <button id="close-qr-btn" style="background-color:#7f8c8d; color:white; border:none; padding:8px 15px; border-radius:4px; cursor:pointer;">閉じる</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📖 取扱説明書モーダル（初回自動表示 ＆ 「？」ボタンで表示） -->
+    <div id="guide-modal" class="guide-overlay" style="display:none;">
+        <div class="guide-box">
+            <div class="guide-header">
+                <h2>📖 TaskLog かんたん使い方ガイド</h2>
+                <button id="close-guide-x" class="guide-x-btn" aria-label="閉じる">✕</button>
+            </div>
+
+            <div class="guide-content">
+                <!-- ① 予定の追加方法（矢印図解付き） -->
+                <div class="guide-card">
+                    <h3>1. 予定を追加する</h3>
+                    <p>画面上部のフォームから、日付・内容・種類を選んで追加します。</p>
+                    <div class="ui-diagram">
+                        <div class="diagram-row">
+                            <span class="mock-input">📅 2026/12/02</span>
+                            <span class="mock-input">✏️ 数学ワーク p.20</span>
+                            <span class="mock-input">⚠️ 課題（赤）</span>
+                        </div>
+                        <div class="diagram-arrow-area">
+                            <span class="diagram-note">毎週の塾や習い事はチェック！</span>
+                            <span class="mock-check">☑️ 毎週繰り返す</span>
+                            <span class="arrow-pointer">👉</span>
+                            <span class="mock-btn-dark">予定を追加</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ② 自動同期されない＆QR共有（矢印図解付き） -->
+                <div class="guide-card guide-highlight">
+                    <h3>2. 他の端末や友達と共有する（重要！）</h3>
+                    <p>このアプリは通信を行わず、<strong>今使っているブラウザの中だけ</strong>にデータを保存します。そのため、<strong>スマホとPCの自動同期はされません。</strong></p>
+                    <p>別端末にデータを移したいときや友達に予定を配りたいときは、QRコードを使います。</p>
+                    <div class="ui-diagram">
+                        <div class="diagram-arrow-area">
+                            <span class="diagram-note">ここを押してQRを表示！</span>
+                            <span class="arrow-pointer">👉</span>
+                            <span class="mock-btn-green">📱 共有用QRコードを作成</span>
+                        </div>
+                        <p class="diagram-sub">※読み取った相手のカレンダーに、今日以降の予定とメモが合体します（元の予定は消えません）。</p>
+                    </div>
+                </div>
+
+                <!-- ③ 完了と削除のやり方 -->
+                <div class="guide-card">
+                    <h3>3. 予定の完了チェック ＆ 削除</h3>
+                    <ul class="guide-list">
+                        <li><strong>✅ 完了にする：</strong>右側の「タスク・チェックリスト」の四角にチェックを入れると、カレンダー上にも ✅ が付きます。</li>
+                        <li><strong>🗑️ 削除する：</strong>カレンダー上の<strong>予定の文字を直接クリック</strong>すると削除できます（※学校の固定行事は消せません）。</li>
+                        <li><strong>📅 クラス時間割：</strong>右上のプルダウンから自分のクラスを選ぶと、次回からも自動で記憶されます。</li>
+                    </ul>
+                </div>
+
+                <!-- ④ データが消えないための注意 -->
+                <div class="guide-warn">
+                    <strong>⚠️ ご利用上の注意（データが消えるケース）</strong><br>
+                    ・<strong>Safari や Chrome</strong> などの標準ブラウザで使ってください（LINE等のアプリ内ブラウザはデータが消えやすいです）。<br>
+                    ・シークレットモードの利用や、ブラウザの履歴・サイトデータを削除すると予定も消去されます。
+                </div>
+            </div>
+
+            <div class="guide-footer">
+                <button id="close-guide-btn" class="guide-start-btn">OK、はじめる！</button>
             </div>
         </div>
     </div>

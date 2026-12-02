@@ -42,13 +42,12 @@ const SCHOOL_EVENTS = [
     { id: 'school-14', title: '🧑‍🤝‍🧑 保護者懇談', start: '2026-12-21', end: '2026-12-23', color: '#009D59', allDay: true, isFixed: true },
     { id: 'school-15', title: '🏫 終業式', start: '2026-12-23', color: '#e67e22', allDay: true, isFixed: true },
     
-    // 💡 ❄️ 冬休み：マス目全体を薄水色（#D4E1E8）にする背景イベント設定
-    // ※ FullCalendarの仕様上、endは「最終日の翌日（1月8日）」を指定します
     { id: 'school-16', title: '冬休み', start: '2026-12-24', end: '2027-01-07', color: '#65a5d5', display: 'background', isFixed: true },
     
     { id: 'school-17', title: '📝 学力テスト', start: '2027-01-07', end:'2027-01-09', color: '#c0392b', allDay: true, isFixed: true },
     { id: 'school-18', title: '📝 進研模試', start: '2027-01-15', end:'2027-01-17', color: '#c0392b', allDay: true, isFixed: true },
-    { id: 'school-19', title: '💡 探究発表会', start: '2027-01-22', color: '#e67e22', allDay: true, isFixed: true }
+    { id: 'school-19', title: '💡 探究発表会', start: '2027-01-22', color: '#e67e22', allDay: true, isFixed: true },
+    { id: 'school-18', title: '📝 駿台模試', start: '2027-02-06', color: '#c0392b', allDay: true, isFixed: true }
 ]; 
 
 // 日付フォーマット関数 (YYYY-MM-DD)
@@ -630,3 +629,41 @@ if (classSelect) {
 renderCheckList();
 renderMemoList();
 checkIncomingShare();
+
+// =======================================================
+// 📖 取扱説明書モーダル制御（初回自動表示 ＆ 「？」ボタン）
+// =======================================================
+const guideModal = document.getElementById('guide-modal');
+const helpBtn = document.getElementById('help-btn');
+const closeGuideBtn = document.getElementById('close-guide-btn');
+const closeGuideX = document.getElementById('close-guide-x');
+
+function openGuideModal() {
+    if (guideModal) guideModal.style.display = 'flex';
+}
+
+function closeGuideModal() {
+    if (guideModal) guideModal.style.display = 'none';
+    // 「一度見た」という記録をブラウザに保存
+    localStorage.setItem('taskLogGuideSeen', 'true');
+}
+
+// 「？ 使い方」ボタンを押したら開く
+if (helpBtn) {
+    helpBtn.addEventListener('click', openGuideModal);
+}
+
+// 「OK、はじめる！」「✕」「背景クリック」で閉じる
+if (closeGuideBtn) closeGuideBtn.addEventListener('click', closeGuideModal);
+if (closeGuideX) closeGuideX.addEventListener('click', closeGuideModal);
+if (guideModal) {
+    guideModal.addEventListener('click', (e) => {
+        if (e.target === guideModal) closeGuideModal();
+    });
+}
+
+// 初めてのアクセス時のみ自動で開く（共有QRから開いた時は確認ダイアログを優先して邪魔しない）
+const urlParamsForGuide = new URLSearchParams(window.location.search);
+if (!localStorage.getItem('taskLogGuideSeen') && !urlParamsForGuide.get('q')) {
+    openGuideModal();
+}

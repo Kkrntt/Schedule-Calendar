@@ -466,3 +466,268 @@ button:hover { background-color: #2c3e50; }
         overflow-x: auto; /* 時間割が横にはみ出ないようスクロール可能にする */
     }
 }
+
+
+/* ==========================================
+   📖 取扱説明書（ガイドモーダル）＆ ヘルプボタン
+   ========================================== */
+.app-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.app-header h1 {
+    margin-bottom: 0;
+}
+
+.help-btn {
+    position: absolute;
+    right: 0;
+    background-color: #3498db;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.help-btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+/* モーダル背景 */
+.guide-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 10000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* モーダル本体 */
+.guide-box {
+    background: #fff;
+    width: 100%;
+    max-width: 620px;
+    max-height: 88vh;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: guideFadeIn 0.25s ease-out;
+}
+
+@keyframes guideFadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.guide-header {
+    background: #2c3e50;
+    color: #fff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.guide-header h2 {
+    color: #fff;
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.guide-x-btn {
+    background: transparent;
+    color: #fff;
+    border: none;
+    font-size: 18px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.guide-x-btn:hover {
+    background: rgba(255,255,255,0.15);
+}
+
+.guide-content {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.guide-card {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.guide-card.guide-highlight {
+    background: #f0f8ff;
+    border-color: #b8daff;
+}
+
+.guide-card h3 {
+    margin: 0 0 8px 0;
+    font-size: 15px;
+    color: #2c3e50;
+}
+
+.guide-card p {
+    margin: 0 0 8px 0;
+}
+
+.guide-list {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.guide-list li {
+    margin-bottom: 6px;
+}
+
+/* 画面操作のミニ図解（UI再現＆矢印） */
+.ui-diagram {
+    background: #fff;
+    border: 1px dashed #bdc3c7;
+    border-radius: 6px;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+.diagram-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 8px;
+}
+
+.mock-input {
+    background: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-size: 12px;
+    color: #495057;
+}
+
+.diagram-arrow-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.diagram-note {
+    font-size: 12px;
+    color: #e74c3c;
+    font-weight: bold;
+}
+
+.arrow-pointer {
+    font-size: 18px;
+    animation: arrowBounce 1s infinite alternate;
+}
+
+@keyframes arrowBounce {
+    from { transform: translateX(-3px); }
+    to { transform: translateX(3px); }
+}
+
+.mock-check {
+    font-size: 12px;
+    color: #555;
+}
+
+.mock-btn-dark {
+    background: #34495e;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.mock-btn-green {
+    background: #27ae60;
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.diagram-sub {
+    font-size: 12px;
+    color: #666;
+    margin: 6px 0 0 0 !important;
+}
+
+/* 注意書きボックス */
+.guide-warn {
+    background: #fff8e7;
+    border-left: 4px solid #f1c40f;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #5c4b14;
+}
+
+.guide-footer {
+    padding: 12px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #eee;
+    text-align: center;
+}
+
+.guide-start-btn {
+    background: #3498db;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 30px;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+    max-width: 260px;
+}
+
+.guide-start-btn:hover {
+    background: #2980b9;
+}
+
+/* スマホ時の調整 */
+@media (max-width: 768px) {
+    .app-header {
+        margin-bottom: 15px;
+    }
+    .help-btn {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    .feedback-btn {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-top: 5px;
+    }
+}
