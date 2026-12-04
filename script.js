@@ -582,11 +582,11 @@ const TIMETABLE_DATA = {
     ],
 
     '20H': [
-        ['1限', '公共', '数甲', '理物', '論国', '古探'],
+        ['1限', '理化', '数甲', '理物', '論国', '古探'],
         ['2限', '数乙', '理物', '論表', '理化', '数甲'],
         ['3限', '理物', '情報', '体育', '論表', '日地'],
         ['4限', '数甲', '論国', '数乙', '情報', 'コミ'],
-        ['5限', '理化', '日地', 'ＳＥ', '公共', '理物'],
+        ['5限', '公共', '日地', 'ＳＥ', '公共', '理物'],
         ['6限', 'コミ', '保健', '理数', '数乙', '体育'],
         ['7限', '古探', 'コミ', '理数', 'HR', 'ー']
     ]
@@ -665,4 +665,78 @@ if (guideModal) {
 const urlParamsForGuide = new URLSearchParams(window.location.search);
 if (!localStorage.getItem('taskLogGuideSeen') && !urlParamsForGuide.get('q')) {
     openGuideModal();
+}
+
+// =======================================================
+// 📢 お知らせ・Q&A掲示板データ（ここを書き換えると全員に反映されます）
+// =======================================================
+// ※ 新しいお知らせを追加するときは「LATEST_BOARD_ID」の数字を1つ増やすと、
+//    みんなの画面の「📢 お知らせ」ボタンに赤い「NEW」バッジが自動で付きます！
+const LATEST_BOARD_ID = 1;
+
+const ANNOUNCEMENTS = [
+    {
+        date: '2026-12-03',
+        tag: 'Q&A / 使い方',
+        title: '「毎週繰り返す」機能について',
+        body: '毎週繰り返すボタンをチェックしなければ、指定日だけに予定が入るようになっています。チェックをすると3ヶ月間同じ予定が繰り返されます。現在試しに3ヶ月単位で繰り返されるようにしているので、他の期間のほうが便利だと感じましたら、ぜびフォームでお知らせください。'
+    },
+    {
+        date: '2026-12-03',
+        tag: 'お知らせ',
+        title: '20Hの時間割について',
+        body: '月曜日の時間割を修正しました。誤りがあり、申し訳ございません。'
+    }
+];
+
+const boardModal = document.getElementById('board-modal');
+const boardBtn = document.getElementById('board-btn');
+const closeBoardBtn = document.getElementById('close-board-btn');
+const closeBoardX = document.getElementById('close-board-x');
+const boardListEl = document.getElementById('board-list');
+const boardBadge = document.getElementById('board-badge');
+
+function renderBoard() {
+    if (!boardListEl) return;
+    boardListEl.innerHTML = '';
+
+    ANNOUNCEMENTS.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'board-item';
+        div.innerHTML = `
+            <div class="board-meta">
+                <span class="board-tag">${item.tag}</span>
+                <span>${item.date}</span>
+            </div>
+            <div class="board-title">${item.title}</div>
+            <div class="board-body">${item.body}</div>
+        `;
+        boardListEl.appendChild(div);
+    });
+}
+
+// 未読の最新お知らせがあれば「NEW」バッジを表示
+if (boardBadge) {
+    const seenBoardId = Number(localStorage.getItem('taskLogSeenBoardId') || 0);
+    if (LATEST_BOARD_ID > seenBoardId) {
+        boardBadge.style.display = 'inline-block';
+    }
+}
+
+if (boardBtn) {
+    boardBtn.addEventListener('click', () => {
+        renderBoard();
+        if (boardModal) boardModal.style.display = 'flex';
+        // 開いたら既読にしてNEWバッジを消す
+        localStorage.setItem('taskLogSeenBoardId', String(LATEST_BOARD_ID));
+        if (boardBadge) boardBadge.style.display = 'none';
+    });
+}
+
+if (closeBoardBtn) closeBoardBtn.addEventListener('click', () => boardModal.style.display = 'none');
+if (closeBoardX) closeBoardX.addEventListener('click', () => boardModal.style.display = 'none');
+if (boardModal) {
+    boardModal.addEventListener('click', (e) => {
+        if (e.target === boardModal) boardModal.style.display = 'none';
+    });
 }

@@ -469,23 +469,60 @@ button:hover { background-color: #2c3e50; }
 
 
 /* ==========================================
-   📖 取扱説明書（ガイドモーダル）＆ ヘルプボタン
+   📖 取扱説明書 ＆ 📢 お知らせ掲示板
    ========================================== */
 .app-header {
     position: relative;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     margin-bottom: 25px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .app-header h1 {
     margin-bottom: 0;
+    text-align: left;
+}
+
+.header-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.board-btn {
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.board-btn:hover {
+    background-color: #d35400;
+    transform: translateY(-1px);
+}
+
+.new-badge {
+    background-color: #e74c3c;
+    color: white;
+    font-size: 10px;
+    padding: 2px 5px;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
 .help-btn {
-    position: absolute;
-    right: 0;
     background-color: #3498db;
     color: white;
     border: none;
@@ -612,7 +649,7 @@ button:hover { background-color: #2c3e50; }
     border: 1px dashed #bdc3c7;
     border-radius: 6px;
     padding: 10px;
-    margin-top: 8px;
+    margin-top: 6px;
 }
 
 .diagram-row {
@@ -645,6 +682,12 @@ button:hover { background-color: #2c3e50; }
     font-weight: bold;
 }
 
+.diagram-note-blue {
+    font-size: 12px;
+    color: #2980b9;
+    font-weight: bold;
+}
+
 .arrow-pointer {
     font-size: 18px;
     animation: arrowBounce 1s infinite alternate;
@@ -657,7 +700,17 @@ button:hover { background-color: #2c3e50; }
 
 .mock-check {
     font-size: 12px;
-    color: #555;
+    color: #7f8c8d;
+}
+
+.mock-check-on {
+    font-size: 12px;
+    color: #2c3e50;
+    font-weight: bold;
+    background: #fff3cd;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid #ffeeba;
 }
 
 .mock-btn-dark {
@@ -682,6 +735,47 @@ button:hover { background-color: #2c3e50; }
     font-size: 12px;
     color: #666;
     margin: 6px 0 0 0 !important;
+}
+
+/* 掲示板の投稿カード */
+.board-item {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #e67e22;
+    border-radius: 6px;
+    padding: 12px 15px;
+}
+
+.board-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #7f8c8d;
+}
+
+.board-tag {
+    background: #fef5e7;
+    color: #d35400;
+    border: 1px solid #fad7a0;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 11px;
+}
+
+.board-title {
+    font-weight: bold;
+    font-size: 15px;
+    color: #2c3e50;
+    margin-bottom: 6px;
+}
+
+.board-body {
+    font-size: 13.5px;
+    color: #444;
+    white-space: pre-line;
 }
 
 /* 注意書きボックス */
@@ -713,7 +807,7 @@ button:hover { background-color: #2c3e50; }
 }
 
 .guide-start-btn:hover {
-    background: #2980b9;
+    opacity: 0.9;
 }
 
 /* スマホ時の調整 */
@@ -721,7 +815,7 @@ button:hover { background-color: #2c3e50; }
     .app-header {
         margin-bottom: 15px;
     }
-    .help-btn {
+    .board-btn, .help-btn {
         padding: 5px 10px;
         font-size: 12px;
     }

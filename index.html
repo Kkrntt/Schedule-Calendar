@@ -4,15 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TaskLog</title>
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=4">
     <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
 </head>
 <body>
     <div class="container">
-        <!-- ヘッダー（タイトル＋ヘルプボタン） -->
+        <!-- ヘッダー（タイトル＋お知らせ＆ヘルプボタン） -->
         <div class="app-header">
             <h1>TaskLog</h1>
-            <button id="help-btn" class="help-btn" title="使い方を見る">？ 使い方</button>
+            <div class="header-buttons">
+                <button id="board-btn" class="board-btn" title="お知らせ・Q&Aを見る">
+                    📢 お知らせ <span id="board-badge" class="new-badge" style="display:none;">NEW</span>
+                </button>
+                <button id="help-btn" class="help-btn" title="使い方を見る">？ 使い方</button>
+            </div>
         </div>
         
         <div class="form-section">
@@ -130,20 +135,32 @@
             </div>
 
             <div class="guide-content">
-                <!-- ① 予定の追加方法（矢印図解付き） -->
+                <!-- ① 予定の追加方法（単独が基本＋毎週はオプションであることを明記） -->
                 <div class="guide-card">
                     <h3>1. 予定を追加する</h3>
-                    <p>画面上部のフォームから、日付・内容・種類を選んで追加します。</p>
+                    <p><strong>【基本】1回だけの予定を追加する場合：</strong><br>
+                    日付・予定・種類を入力したら、チェックは入れずにそのまま「予定を追加」を押します。</p>
                     <div class="ui-diagram">
                         <div class="diagram-row">
-                            <span class="mock-input">📅 2026/12/02</span>
+                            <span class="mock-input">📅 2026/12/05</span>
                             <span class="mock-input">✏️ 数学ワーク p.20</span>
                             <span class="mock-input">⚠️ 課題（赤）</span>
                         </div>
                         <div class="diagram-arrow-area">
-                            <span class="diagram-note">毎週の小テストは3ヶ月分一気に！</span>
-                            <span class="mock-check">☑️ 毎週繰り返す</span>
+                            <span class="mock-check">⬜ 毎週繰り返す</span>
+                            <span class="diagram-note-blue">そのまま押すと1日だけ登録！</span>
                             <span class="arrow-pointer">👉</span>
+                            <span class="mock-btn-dark">予定を追加</span>
+                        </div>
+                    </div>
+
+                    <p style="margin-top: 12px;"><strong>【便利機能】毎週決まっている予定の場合：</strong><br>
+                    毎週の小テストや塾など、同じ曜日に繰り返す予定だけはチェックを入れると3ヶ月分まとめて登録できます。</p>
+                    <div class="ui-diagram">
+                        <div class="diagram-arrow-area">
+                            <span class="diagram-note">毎週ある予定だけチェック！</span>
+                            <span class="arrow-pointer">👉</span>
+                            <span class="mock-check-on">☑️ 毎週繰り返す (3ヶ月間)</span>
                             <span class="mock-btn-dark">予定を追加</span>
                         </div>
                     </div>
@@ -184,6 +201,22 @@
 
             <div class="guide-footer">
                 <button id="close-guide-btn" class="guide-start-btn">OK、はじめる！</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📢 お知らせ・Q&A掲示板モーダル -->
+    <div id="board-modal" class="guide-overlay" style="display:none;">
+        <div class="guide-box">
+            <div class="guide-header" style="background: #e67e22;">
+                <h2>📢 お知らせ・Q&A掲示板</h2>
+                <button id="close-board-x" class="guide-x-btn" aria-label="閉じる">✕</button>
+            </div>
+            <div class="guide-content" id="board-list">
+                <!-- script.js の ANNOUNCEMENTS から自動生成されます -->
+            </div>
+            <div class="guide-footer">
+                <button id="close-board-btn" class="guide-start-btn" style="background: #e67e22;">閉じる</button>
             </div>
         </div>
     </div>
