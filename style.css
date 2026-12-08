@@ -825,3 +825,10 @@ button:hover { background-color: #2c3e50; }
         margin-top: 5px;
     }
 }
+
+/* 日付クリック時にフォーカスされた入力欄を少し強調 */
+#todo-date:focus, #todo-title:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 6px rgba(52, 152, 219, 0.4);
+}

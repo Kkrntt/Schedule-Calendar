@@ -81,7 +81,18 @@ function getFormattedEvents() {
 const calendar = new FullCalendar.Calendar(calendarEl, {
     initialView: 'dayGridMonth',
     locale: 'ja',
-    events: getFormattedEvents(), 
+    events: getFormattedEvents(),
+    // 👇 ここを追加！日付マスをクリックしたときの処理
+    dateClick: function(info) {
+        if (dateInput) {
+            dateInput.value = info.dateStr; // クリックした日付（YYYY-MM-DD）を入力欄にセット
+        }
+        if (titleInput) {
+            titleInput.focus(); // そのまま予定のタイトル欄にカーソルを合わせる
+            // 入力欄が見やすい位置までスムーズにスクロール（特にスマホで便利）
+            titleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    },
     eventClick: function(info) {
         const isFixedEvent = SCHOOL_EVENTS.some(item => item.id === info.event.id);
         if (isFixedEvent) {
@@ -672,7 +683,7 @@ if (!localStorage.getItem('taskLogGuideSeen') && !urlParamsForGuide.get('q')) {
 // =======================================================
 // ※ 新しいお知らせを追加するときは「LATEST_BOARD_ID」の数字を1つ増やすと、
 //    みんなの画面の「📢 お知らせ」ボタンに赤い「NEW」バッジが自動で付きます！
-const LATEST_BOARD_ID = 1;
+const LATEST_BOARD_ID = 2;
 
 const ANNOUNCEMENTS = [
     {
@@ -686,6 +697,12 @@ const ANNOUNCEMENTS = [
         tag: 'お知らせ',
         title: '20Hの時間割について',
         body: '月曜日の時間割を修正しました。誤りがあり、申し訳ございません。'
+    },
+    {
+        date: '2026-12-08',
+        tag: 'お知らせ',
+        title: '日付選択について',
+        body: 'カレンダー上で日付を選ぶと自動的に入力欄でその日が選ばれる機能を追加しました。'
     }
 ];
 
