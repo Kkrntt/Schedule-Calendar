@@ -109,6 +109,63 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
 });
 calendar.render();
 
+// =======================================================
+// 🎯 ジャンルごとの入力候補（プリセット）切り替え機能
+// =======================================================
+const taskPresetsEl = document.getElementById('task-presets');
+
+// ジャンル（カラーコード）ごとの候補リスト（学校の教材名などに自由に編集できます！）
+const PRESET_OPTIONS = {
+    '#e74c3c': [ // ⚠️ 課題（赤）
+        '現代記述講座',
+        'グランステップ',
+        '数甲FG',
+        '数乙FG',
+        '数甲サクシード',
+        '数乙サクシード',
+        'Cutting Edge',
+        'GE',
+        '化学ワーク',
+        '物理センサー'
+    ],
+    '#3498db': [ // 📖 予習・復習（青）
+        '古文予習',
+        '英コミ予習',
+        '論表予習',
+        '精錬'
+    ],
+    '#9b59b6': [ // 📝 小テスト（紫）
+        '漢字テスト',
+        '古文単語テスト',
+        'LEAP',
+        'Insight',
+    ],
+    '#f1c40f': [ // ☕ その他（黄）
+        '委員会',
+        '補習',
+        '面談'
+    ]
+};
+
+function updatePresetList() {
+    if (!colorInput || !taskPresetsEl) return;
+    const selectedColor = colorInput.value;
+    const options = PRESET_OPTIONS[selectedColor] || [];
+
+    taskPresetsEl.innerHTML = '';
+    options.forEach(text => {
+        const option = document.createElement('option');
+        option.value = text;
+        taskPresetsEl.appendChild(option);
+    });
+}
+
+// ジャンルを変更したときに候補リストを更新
+if (colorInput) {
+    colorInput.addEventListener('change', updatePresetList);
+    // 初期表示時にも最初のジャンル（⚠️ 課題）の候補をセット
+    updatePresetList();
+}
 
 // =======================================================
 // 🔄 データ処理 & 予定の追加・削除機能
@@ -683,7 +740,7 @@ if (!localStorage.getItem('taskLogGuideSeen') && !urlParamsForGuide.get('q')) {
 // =======================================================
 // ※ 新しいお知らせを追加するときは「LATEST_BOARD_ID」の数字を1つ増やすと、
 //    みんなの画面の「📢 お知らせ」ボタンに赤い「NEW」バッジが自動で付きます！
-const LATEST_BOARD_ID = 2;
+const LATEST_BOARD_ID = 3;
 
 const ANNOUNCEMENTS = [
     {
@@ -703,6 +760,12 @@ const ANNOUNCEMENTS = [
         tag: 'お知らせ',
         title: '日付選択について',
         body: 'カレンダー上で日付を選ぶと自動的に入力欄でその日が選ばれる機能を追加しました。'
+    },
+    {
+        date: '2026-12-09',
+        tag: 'お知らせ',
+        title: '課題内容の選択について',
+        body: '予定に追加する課題を入力しなくても選択できる機能を追加しました。最初にジャンルを選び、入力欄または右の▼を押すと選択肢が表示されます。選択後に更に内容を付け足すこともできます。選択肢にない場合は自由に入力できます。'
     }
 ];
 

@@ -22,15 +22,20 @@
         
         <div class="form-section">
             <div class="form-row">
+                <!-- 1. 一番左：日付 -->
                 <input type="date" id="todo-date" required>
-                <input type="text" id="todo-title" placeholder="予定を入力" required>
                 
+                <!-- 2. 真ん中：ジャンル -->
                 <select id="todo-color">
                     <option value="#e74c3c">⚠️ 課題（赤）</option>
                     <option value="#3498db">📖 予習・復習（青）</option>
                     <option value="#9b59b6">📝 小テスト（紫）</option>
                     <option value="#f1c40f">☕ その他（黄）</option>
                 </select>
+
+                <!-- 3. 一番右：内容（選んだジャンルに応じて候補が変わる） -->
+                <input type="text" id="todo-title" list="task-presets" placeholder="予定を入力（または選択）" required>
+                <datalist id="task-presets"></datalist>
             </div>
             
             <div class="form-row flex-end">
