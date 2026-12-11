@@ -82,18 +82,22 @@ const calendar = new FullCalendar.Calendar(calendarEl, {
     initialView: 'dayGridMonth',
     locale: 'ja',
     events: getFormattedEvents(),
-    // 👇 ここを追加！日付マスをクリックしたときの処理
     dateClick: function(info) {
         if (dateInput) {
-            dateInput.value = info.dateStr; // クリックした日付（YYYY-MM-DD）を入力欄にセット
+            dateInput.value = info.dateStr;
         }
         if (titleInput) {
-            titleInput.focus(); // そのまま予定のタイトル欄にカーソルを合わせる
-            // 入力欄が見やすい位置までスムーズにスクロール（特にスマホで便利）
+            titleInput.focus();
             titleInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
     },
     eventClick: function(info) {
+        // 👇【ここに追加】背景色（冬休みなど）がクリックされたときは何もしない
+        if (info.event.display === 'background') {
+            return;
+        }
+
+        // （もとからあるコード：ここから下はそのままでOK）
         const isFixedEvent = SCHOOL_EVENTS.some(item => item.id === info.event.id);
         if (isFixedEvent) {
             alert(`「${info.event.title}」は学校の公式行事のため、変更・削除はできません。`);
@@ -131,6 +135,7 @@ const PRESET_OPTIONS = {
     '#3498db': [ // 📖 予習・復習（青）
         '古文予習',
         '英コミ予習',
+        'Cutting Edge',
         '論表予習',
         '精錬'
     ],
